@@ -1,0 +1,32 @@
+<html>
+<head>
+<title>Employee Performance Analysis</title>
+</head>
+<body>
+<h2>Employee Performance Analysis (22f3001085@ds.study.iitm.ac.in)</h2>
+<p><b>Finance department employee count:</b> 16</p>
+<img src="department_distribution.png" alt="Department Distribution Histogram">
+<pre>
+# Employee Performance Analysis - IITM Data Science (22f3001085@ds.study.iitm.ac.in)
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv("/content/employee_data.csv")
+finance_count = df[df['department'] == 'Finance'].shape[0]
+print(f"Finance department employee count: {finance_count}")
+
+plt.figure(figsize=(8,6))
+sns.countplot(data=df, x='department', order=df['department'].value_counts().index)
+plt.title('Employee Count by Department')
+plt.xlabel('Department')
+plt.ylabel('Employee Count')
+plt.xticks(rotation=45)
+plt.tight_layout()
+import matplotlib
+matplotlib.use('Agg')
+plt.savefig('department_distribution.png')
+</pre>
+</body>
+</html>
